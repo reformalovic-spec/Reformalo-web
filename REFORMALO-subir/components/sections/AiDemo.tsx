@@ -68,48 +68,29 @@ export function AiDemo() {
     <section
       id="ia"
       aria-labelledby="titulo-ia"
-      className="on-dark relative overflow-hidden bg-ink section-y text-white"
+      className="section-y border-t border-white/10"
     >
-      <div className="grid-faint absolute inset-0" aria-hidden />
-      <div
-        aria-hidden
-        className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(81,112,255,.28), rgba(81,112,255,0) 65%)",
-        }}
-      />
+      <div className="container-x">
+        <SectionHeading
+          index="04"
+          id="titulo-ia"
+          eyebrow={aiDemo.eyebrow}
+          title={aiDemo.title}
+        />
+        <Reveal delay={0.1}>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ash">
+            {aiDemo.description}
+          </p>
+        </Reveal>
 
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
-        <div>
-          <SectionHeading
-            dark
-            id="titulo-ia"
-            eyebrow={aiDemo.eyebrow}
-            title={aiDemo.title}
-            description={aiDemo.description}
-          />
-
-          <Reveal delay={0.1}>
-            <ul className="mt-8 space-y-3">
-              {aiDemo.points.map((p) => (
-                <li key={p} className="flex gap-3 text-lg text-brand-soft">
-                  <span aria-hidden className="mt-1 text-brand-light">
-                    ✦
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.15}>
+        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+          <Reveal className="flex flex-col rounded-3xl border border-white/15 p-7 sm:p-10">
             <div
               role="group"
               aria-label="Elige un ejemplo de automatización"
-              className="mt-9 flex flex-wrap gap-2"
+              className="flex flex-col"
             >
-              {aiDemo.scenarios.map((s) => {
+              {aiDemo.scenarios.map((s, i) => {
                 const active = s.id === scenarioId;
                 return (
                   <button
@@ -117,85 +98,90 @@ export function AiDemo() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setScenarioId(s.id)}
-                    className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] ${
-                      active
-                        ? "bg-white text-ink"
-                        : "bg-white/10 text-white hover:bg-white/20"
+                    className={`flex items-baseline gap-5 border-b border-white/10 py-5 text-left font-display text-[1.7rem] font-medium leading-tight tracking-[-0.025em] transition-colors duration-150 sm:text-4xl ${
+                      active ? "text-brand-light" : "text-ash hover:text-paper"
                     }`}
                   >
-                    <span aria-hidden>{s.emoji} </span>
+                    <span aria-hidden className="font-mono text-sm tracking-normal">
+                      0{i + 1}
+                    </span>
                     {s.label}
                   </button>
                 );
               })}
             </div>
-            <p className="mt-5 text-sm text-brand-soft">{aiDemo.note}</p>
+            <ul className="slash-list mt-9 space-y-3.5">
+              {aiDemo.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-9 text-sm text-ash">{aiDemo.note}</p>
           </Reveal>
-        </div>
 
-        <div ref={ref} className="mx-auto w-full max-w-[22rem]">
-          <div className="rounded-[2.5rem] bg-white p-2 shadow-lift ring-1 ring-white/10">
-            <div className="overflow-hidden rounded-[2rem] bg-brand-mist">
-              <div className="flex items-center gap-3 bg-brand-dark px-4 py-3 text-white">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-white">
-                  <Logo className="h-8 w-8" />
-                </span>
-                <div className="leading-tight">
-                  <p className="font-display text-base font-bold">
-                    {aiDemo.businessName}
-                  </p>
-                  <p className="text-xs text-brand-softer">{aiDemo.status}</p>
-                </div>
-              </div>
-
-              <div
-                aria-hidden
-                className="flex h-[27rem] flex-col justify-end gap-2.5 overflow-hidden p-4"
-              >
-                <AnimatePresence initial={false}>
-                  {shown.map((m, i) => (
-                    <motion.div
-                      key={`${scenario.id}-${i}`}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.2, ease }}
-                      style={{
-                        transformOrigin:
-                          m.from === "bot" ? "bottom right" : "bottom left",
-                      }}
-                      className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[0.9375rem] leading-snug shadow-sm ${
-                        m.from === "bot"
-                          ? "self-end rounded-br-md bg-brand-dark text-white"
-                          : "self-start rounded-bl-md bg-white text-ink"
-                      }`}
-                    >
-                      {m.text}
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                {typing && (
-                  <div className="flex w-16 items-center justify-center gap-1 self-end rounded-2xl rounded-br-md bg-brand-dark px-3.5 py-3.5">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className="animate-blink h-1.5 w-1.5 rounded-full bg-white"
-                        style={{ animationDelay: `${d * 0.18}s` }}
-                      />
-                    ))}
-                  </div>
-                )}
+          <div
+            ref={ref}
+            className="flex min-h-[32rem] flex-col overflow-hidden rounded-3xl border border-white/15 bg-panel"
+          >
+            <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
+              <Logo className="h-12 w-12" />
+              <div className="leading-tight">
+                <p className="font-display text-lg font-medium">
+                  {aiDemo.businessName}
+                </p>
+                <p className="flex items-center gap-1.5 font-mono text-xs text-ash">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  {aiDemo.status}
+                </p>
               </div>
             </div>
-          </div>
 
-          {/* Transcripción completa para lectores de pantalla. */}
-          <ol className="sr-only">
-            {scenario.messages.map((m, i) => (
-              <li key={i}>
-                {m.from === "bot" ? "Tu negocio" : "Cliente"}: {m.text}
-              </li>
-            ))}
-          </ol>
+            <div
+              aria-hidden
+              className="flex min-h-[22rem] flex-1 flex-col justify-end gap-2.5 overflow-hidden p-5 sm:p-7"
+            >
+              <AnimatePresence initial={false}>
+                {shown.map((m, i) => (
+                  <motion.div
+                    key={`${scenario.id}-${i}`}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.2, ease }}
+                    style={{
+                      transformOrigin:
+                        m.from === "bot" ? "bottom right" : "bottom left",
+                    }}
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[0.9375rem] leading-snug ${
+                      m.from === "bot"
+                        ? "self-end rounded-br-md bg-brand text-night"
+                        : "self-start rounded-bl-md bg-white/10"
+                    }`}
+                  >
+                    {m.text}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              {typing && (
+                <div className="flex w-16 items-center justify-center gap-1 self-end rounded-2xl rounded-br-md bg-brand px-3.5 py-3.5">
+                  {[0, 1, 2].map((d) => (
+                    <span
+                      key={d}
+                      className="animate-blink h-1.5 w-1.5 rounded-full bg-night"
+                      style={{ animationDelay: `${d * 0.18}s` }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Transcripción completa para lectores de pantalla. */}
+            <ol className="sr-only">
+              {scenario.messages.map((m, i) => (
+                <li key={i}>
+                  {m.from === "bot" ? "Tu negocio" : "Cliente"}: {m.text}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

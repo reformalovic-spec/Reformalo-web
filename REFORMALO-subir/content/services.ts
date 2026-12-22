@@ -13,7 +13,6 @@ export type ServiceBlock = {
 
 export type ServicePageData = {
   slug: string;
-  emoji: string;
   label: string;
   title: string;
   intro: string;
@@ -26,7 +25,6 @@ export type ServicePageData = {
 export const servicePages: Record<string, ServicePageData> = {
   seo: {
     slug: "seo",
-    emoji: "🔎",
     label: "SEO y GEO",
     title: "Posicionamos tu negocio donde te buscan",
     intro:
@@ -103,7 +101,6 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "diseno-web": {
     slug: "diseno-web",
-    emoji: "🌐",
     label: "Diseño web",
     title: "Webs modernas que convierten visitas en clientes",
     intro:
@@ -177,7 +174,6 @@ export const servicePages: Record<string, ServicePageData> = {
 
   consultoria: {
     slug: "consultoria",
-    emoji: "🧭",
     label: "Consultoría de soluciones digitales",
     title: "Consultoría de soluciones digitales a la medida de tu negocio",
     intro:
@@ -288,7 +284,6 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "google-business": {
     slug: "google-business",
-    emoji: "📍",
     label: "Google Business Profile",
     title: "Que te encuentren en Google y Maps",
     intro:
@@ -366,7 +361,6 @@ export const servicePages: Record<string, ServicePageData> = {
 
   "automatizaciones-ia": {
     slug: "automatizaciones-ia",
-    emoji: "🤖",
     label: "Automatizaciones con IA",
     title: "Tu negocio contestando solo, mientras tú trabajas",
     intro:

@@ -3,6 +3,7 @@ export const site = {
   // Otras formas en que se conoce la marca (schema.org alternateName).
   alternateNames: ["Reformalo", "Reformalovic"],
   city: "Vic",
+  coordinates: "41.9301° N · 2.2549° E",
   url: "https://reformalovic.com",
   email: "reformalo.vic@gmail.com",
   instagram: "https://www.instagram.com/reformalovic",
@@ -19,6 +20,7 @@ export const nav = [
   { label: "Cómo trabajamos", href: "/#proceso" },
   { label: "Planes", href: "/#planes" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Contacto", href: "/contacto" },
 ] as const;
 
 export const serviceLinks = [

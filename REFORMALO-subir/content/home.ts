@@ -1,5 +1,6 @@
 // Contenido de la home en español. Pensado para añadir catalán después:
 // bastará con duplicar este archivo como `home.ca.ts` y elegir por idioma.
+// En los titulares, lo que va entre *asteriscos* se muestra en cursiva.
 
 export const hero = {
   eyebrow: "Agencia de soluciones digitales · Vic, Osona y Catalunya",
@@ -8,13 +9,6 @@ export const hero = {
     "Ayudamos a pymes y negocios locales a resolver sus retos con tecnología. Empezamos entendiendo tu negocio y, a partir de ahí, combinamos consultoría, inteligencia artificial, automatizaciones, visibilidad en Google y web.",
   primary: "Hablemos",
   secondary: "Ver servicios",
-  chips: [
-    { label: "Consultoría", emoji: "🧭" },
-    { label: "IA", emoji: "✨" },
-    { label: "Automatización", emoji: "⚙️" },
-    { label: "SEO y GEO", emoji: "🔎" },
-    { label: "Web", emoji: "🌐" },
-  ],
   marquee: [
     "Consultoría digital",
     "Soluciones a medida",
@@ -29,22 +23,19 @@ export const hero = {
 
 export const problem = {
   eyebrow: "Por qué ahora",
-  title: "Tus clientes ya no te buscan como antes",
+  title: "Tus clientes ya no te buscan *como antes*",
   description:
     "Antes bastaba con un cartel en la puerta. Hoy el cliente decide desde el móvil, en segundos, y cada vez más a menudo ni siquiera pregunta a Google.",
   cards: [
     {
-      emoji: "🔎",
       title: "Te buscan en Google",
       text: "Si tu ficha está a medias o tu web va lenta, eligen a otro sin pensárselo.",
     },
     {
-      emoji: "🤖",
       title: "Y ahora preguntan a una IA",
       text: "ChatGPT, Gemini o Perplexity ya recomiendan negocios locales. ¿Sale el tuyo?",
     },
     {
-      emoji: "💬",
       title: "Te escriben a las 22:00",
       text: "Si nadie contesta, se van con el siguiente. Una automatización sí contesta.",
     },
@@ -71,7 +62,6 @@ export const problem = {
 export type ServiceCard = {
   slug: string;
   href: string;
-  emoji: string;
   title: string;
   text: string;
   points: readonly string[];
@@ -81,14 +71,13 @@ export type ServiceCard = {
 
 export const services = {
   eyebrow: "Servicios",
-  title: "Soluciones digitales para cada reto de tu negocio",
+  title: "Soluciones digitales para *cada reto* de tu negocio",
   description:
     "Todo empieza por entender qué necesitas. Después elegimos las piezas que lo resuelven: consultoría, inteligencia artificial, visibilidad en Google y web.",
   cards: [
     {
       slug: "consultoria",
       href: "/consultoria",
-      emoji: "🧭",
       title: "Consultoría de soluciones digitales",
       tagline: "Tú pones el objetivo. Nosotros encontramos la forma de hacerlo realidad.",
       text: "Nos sentamos contigo, entendemos cómo funciona tu negocio y te proponemos las soluciones digitales que de verdad te encajan, sin jerga y sin vender lo que no necesitas.",
@@ -102,7 +91,6 @@ export const services = {
     {
       slug: "ia",
       href: "/automatizaciones-ia",
-      emoji: "🤖",
       title: "Automatizaciones con IA",
       text: "Tu negocio contestando solo: WhatsApp, reseñas y recordatorios sin que muevas un dedo.",
       points: [
@@ -114,7 +102,6 @@ export const services = {
     {
       slug: "seo",
       href: "/seo",
-      emoji: "🔎",
       title: "SEO y GEO",
       text: "Que te encuentren en Google y que las IAs como ChatGPT te recomienden.",
       points: [
@@ -126,7 +113,6 @@ export const services = {
     {
       slug: "google",
       href: "/google-business",
-      emoji: "📍",
       title: "Google Business Profile",
       text: "Tu escaparate en Google y Maps, completo, cuidado y listo para que te elijan.",
       points: [
@@ -138,7 +124,6 @@ export const services = {
     {
       slug: "web",
       href: "/diseno-web",
-      emoji: "🌐",
       title: "Diseño y desarrollo web",
       text: "Cuando la solución pasa por una web, la hacemos rápida, clara y pensada para que te contacten.",
       points: [
@@ -155,7 +140,7 @@ export type DemoMessage = { from: "client" | "bot"; text: string };
 
 export const aiDemo = {
   eyebrow: "Automatizaciones con IA",
-  title: "Mientras tú atiendes, tu negocio también contesta",
+  title: "Mientras tú atiendes, *tu negocio también contesta*",
   description:
     "Montamos asistentes que hacen las tareas repetitivas por ti: responder, pedir reseñas y recordar citas. Funcionan con herramientas como Make.com y se configuran a medida de tu negocio.",
   points: [
@@ -170,7 +155,6 @@ export const aiDemo = {
     {
       id: "respuesta",
       label: "Autorespuesta",
-      emoji: "💬",
       messages: [
         { from: "client", text: "Hola, ¿tenéis mesa para esta noche?" },
         {
@@ -187,7 +171,6 @@ export const aiDemo = {
     {
       id: "resena",
       label: "Petición de reseña",
-      emoji: "⭐",
       messages: [
         {
           from: "bot",
@@ -203,7 +186,6 @@ export const aiDemo = {
     {
       id: "cita",
       label: "Recordatorio de cita",
-      emoji: "📅",
       messages: [
         {
           from: "bot",
@@ -219,14 +201,13 @@ export const aiDemo = {
   ] satisfies readonly {
     id: string;
     label: string;
-    emoji: string;
     messages: readonly DemoMessage[];
   }[],
 } as const;
 
 export const process = {
   eyebrow: "Cómo trabajamos",
-  title: "Cuatro pasos, sin líos",
+  title: "Cuatro pasos, *sin líos*",
   description:
     "Sin tecnicismos y sin desaparecer. Siempre sabes en qué punto estamos.",
   steps: [
@@ -251,7 +232,7 @@ export const process = {
 
 export const plans = {
   eyebrow: "Planes",
-  title: "Una cuota inicial y, si quieres, mantenimiento",
+  title: "Una cuota inicial y, si quieres, *mantenimiento*",
   description:
     "Así de simple: pagas la puesta en marcha y decides si quieres que sigamos cuidándolo cada mes.",
   // TODO: confirmar precios y alcance de cada plan antes de publicarlos.
@@ -285,7 +266,7 @@ export const plans = {
 
 export const faq = {
   eyebrow: "FAQ",
-  title: "Preguntas que nos hacen siempre",
+  title: "Preguntas que nos hacen *siempre*",
   items: [
     {
       q: "¿Qué hace una agencia de soluciones digitales como Reformalo Vic?",
@@ -322,6 +303,13 @@ export const faq = {
   ],
 } as const;
 
+export const closing = [
+  "Que te encuentren",
+  "Que te elijan",
+  "Que te contesten",
+  "Soluciones digitales a tu medida",
+] as const;
+
 export const contact = {
   eyebrow: "Contacto",
   title: "¿Hablamos?",
@@ -339,5 +327,4 @@ export const finalCta = {
   title: "¿Listo para que tu negocio destaque?",
   text: "Te decimos sin compromiso por dónde empezar.",
   primary: "Pedir presupuesto",
-  secondary: "Hablar con nosotros",
 } as const;

@@ -3,25 +3,24 @@
 import Link from "next/link";
 import type { PointerEvent, ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { Arrow } from "@/components/ui/Arrow";
 import { useFinePointer } from "@/lib/useFinePointer";
 
 type Variant = "primary" | "secondary" | "light";
 type Size = "sm" | "md" | "lg";
 
-// El texto blanco sobre #3A52CC cumple AA; #5170FF puro se reserva para
-// elementos grandes, no para botones con texto pequeño.
+// Texto casi negro sobre #5170FF: cumple contraste AA (el blanco no llega).
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-brand-dark text-white shadow-soft hover:bg-[#3349BD] hover:shadow-lift",
+  primary: "bg-brand text-night hover:bg-paper",
   secondary:
-    "bg-white text-ink ring-1 ring-inset ring-brand-soft hover:text-brand-dark hover:ring-brand-dark",
-  light: "bg-white text-brand-dark hover:bg-brand-mist",
+    "text-paper ring-1 ring-inset ring-white/25 hover:bg-paper hover:text-night",
+  light: "bg-paper text-night hover:bg-white",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm",
+  sm: "h-12 px-6 text-base",
   md: "h-12 px-6 text-base",
-  lg: "h-14 px-7 text-base sm:px-8 sm:text-lg",
+  lg: "h-[3.75rem] px-8 text-[1.0625rem]",
 };
 
 type ButtonProps = {
@@ -66,24 +65,13 @@ export function Button({
     y.set(0);
   }
 
-  const inner = `group/btn inline-flex w-full select-none items-center justify-center gap-2 rounded-full font-semibold transition-[transform,box-shadow,background-color,color] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${sizes[size]}`;
+  const inner = `group/btn inline-flex w-full select-none items-center justify-center gap-3 rounded-full font-medium transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${sizes[size]}`;
 
   const content = (
     <>
       {children}
       {arrow && (
-        <svg
-          aria-hidden
-          viewBox="0 0 20 20"
-          className="h-4 w-4 transition-transform duration-150 ease-out group-hover/btn:translate-x-0.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M4 10h12M11 5l5 5-5 5" />
-        </svg>
+        <Arrow className="h-4 w-4 transition-transform duration-150 ease-out group-hover/btn:translate-x-1" />
       )}
     </>
   );

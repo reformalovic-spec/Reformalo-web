@@ -10,15 +10,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-5 py-32 text-center">
-      <div className="mesh" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
+      <div className="dots absolute inset-0 -z-10" aria-hidden />
       <div className="max-w-xl">
         <p
           aria-hidden
-          className="flex items-center justify-center gap-1 font-display text-[clamp(5rem,24vw,11rem)] font-extrabold leading-none tracking-tighter text-ink"
+          className="flex items-center justify-center gap-1 font-display text-[clamp(5rem,24vw,11rem)] font-medium leading-none tracking-tighter text-paper"
         >
           4
           <Logo className="-mx-[0.1em] h-[1.1em] w-[1.1em]" draw priority sizes="240px" />
@@ -28,7 +24,7 @@ export default function NotFound() {
           <span className="sr-only">Error 404. </span>
           Esta página se ha ido a por un café
         </h1>
-        <p className="mt-4 text-lg text-ink-muted sm:text-xl">
+        <p className="mt-4 text-lg text-ash sm:text-xl">
           No encontramos lo que buscas. Quizá el enlace es antiguo o alguien lo
           escribió con prisa. Te llevamos de vuelta a terreno conocido.
         </p>

@@ -36,7 +36,7 @@ export function CoffeeEgg() {
             exit={{ opacity: 0, y: -48 }}
             transition={{ duration: 0.4, ease }}
             aria-hidden
-            className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand-dark px-3 py-1 text-xs font-semibold text-white shadow-lift"
+            className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-3 py-1 text-xs font-medium text-night"
           >
             ¡Gracias! Con avena, porfa 😄
           </motion.span>

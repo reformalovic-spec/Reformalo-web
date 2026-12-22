@@ -21,7 +21,7 @@ export default async function OpengraphImage() {
           justifyContent: "space-between",
           padding: 80,
           background:
-            "linear-gradient(135deg, #EEF1FF 0%, #FFFFFF 58%, #DCE3FF 100%)",
+            "#0B0B0C",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 680 }}>
@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
               display: "flex",
               fontSize: 34,
               fontWeight: 700,
-              color: "#3A52CC",
+              color: "#7A91FF",
             }}
           >
             Reformalo Vic
@@ -44,7 +44,7 @@ export default async function OpengraphImage() {
               fontWeight: 800,
               lineHeight: 1.03,
               letterSpacing: -3,
-              color: "#101426",
+              color: "#EDEBE6",
             }}
           >
             <span>Soluciones digitales a tu&nbsp;</span>
@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
               display: "flex",
               marginTop: 32,
               fontSize: 30,
-              color: "#5A6072",
+              color: "#A3A199",
             }}
           >
             Agencia de soluciones digitales · Vic, Osona y Catalunya

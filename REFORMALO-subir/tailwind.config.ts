@@ -21,31 +21,26 @@ const config: Config = {
           softer: "#DCE3FF",
           mist: "#EEF1FF",
         },
-        ink: {
-          DEFAULT: "#101426",
-          muted: "#5A6072",
-        },
+        // Fondo casi negro, texto hueso y grises cálidos.
+        night: "#0B0B0C",
+        panel: "#161618",
+        paper: "#EDEBE6",
+        ash: "#A3A199",
+        soot: "#44423D",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.23, 1, 0.32, 1)",
         "in-out-strong": "cubic-bezier(0.77, 0, 0.175, 1)",
       },
-      boxShadow: {
-        soft: "0 1px 2px rgba(16,20,38,.04), 0 8px 24px -8px rgba(58,82,204,.18)",
-        lift: "0 2px 4px rgba(16,20,38,.05), 0 24px 48px -16px rgba(58,82,204,.35)",
-      },
       keyframes: {
         marquee: {
           from: { transform: "translate3d(0,0,0)" },
           to: { transform: "translate3d(-50%,0,0)" },
-        },
-        float: {
-          "0%,100%": { transform: "translate3d(0,0,0)" },
-          "50%": { transform: "translate3d(0,-10px,0)" },
         },
         blink: {
           "0%,80%,100%": { opacity: ".25" },
@@ -54,7 +49,8 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 38s linear infinite",
-        float: "float 6s ease-in-out infinite",
+        orbit: "spin 18s linear infinite",
+        "orbit-slow": "spin 28s linear infinite reverse",
         blink: "blink 1.2s ease-in-out infinite",
       },
     },

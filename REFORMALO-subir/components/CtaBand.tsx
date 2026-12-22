@@ -7,41 +7,28 @@ type CtaBandProps = {
   text?: string;
 };
 
-/** Banda final de llamada a la acción para las páginas interiores. */
+/** Cierre con llamada a la acción para las páginas interiores. */
 export function CtaBand({
   title = finalCta.title,
   text = finalCta.text,
 }: CtaBandProps) {
   return (
-    <section className="section-y" aria-label="Contacto">
+    <section
+      className="section-y border-t border-white/10"
+      aria-label="Contacto"
+    >
       <div className="container-x">
         <Reveal>
-          <div className="on-dark relative overflow-hidden rounded-[2rem] bg-ink px-7 py-14 text-center text-white sm:px-14 sm:py-20">
-            <div className="grid-faint absolute inset-0" aria-hidden />
-            <div
-              aria-hidden
-              className="absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(81,112,255,.4), rgba(81,112,255,0) 65%)",
-              }}
-            />
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="h-display text-4xl sm:text-5xl">{title}</h2>
-              <p className="mt-5 text-lg text-brand-soft sm:text-xl">{text}</p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <Button href="/contacto" variant="light" size="lg" arrow>
-                  {finalCta.primary}
-                </Button>
-                <Button
-                  href="/contacto"
-                  size="lg"
-                  className="inline-flex [&>a]:bg-white/10 [&>a]:text-white [&>a]:shadow-none [&>a:hover]:bg-white/20"
-                >
-                  {finalCta.secondary}
-                </Button>
-              </div>
-            </div>
+          <p className="max-w-3xl text-xl text-ash sm:text-[1.75rem] sm:leading-snug">
+            {text}
+          </p>
+          <h2 className="h-display mt-6 text-balance text-[clamp(3rem,9vw,8.5rem)]">
+            {title}
+          </h2>
+          <div className="mt-12">
+            <Button href="/contacto" size="lg" arrow>
+              {finalCta.primary}
+            </Button>
           </div>
         </Reveal>
       </div>

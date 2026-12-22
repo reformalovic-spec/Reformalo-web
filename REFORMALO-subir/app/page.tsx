@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { Problem } from "@/components/sections/Problem";
+import { Manifesto } from "@/components/sections/Manifesto";
+import { Challenges } from "@/components/sections/Challenges";
+import { Marquee } from "@/components/ui/Marquee";
+import { closing } from "@/content/home";
 import { Services } from "@/components/sections/Services";
 import { AiDemo } from "@/components/sections/AiDemo";
 import { Process } from "@/components/sections/Process";
@@ -19,12 +22,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Problem />
       <Services />
+      <Manifesto />
+      <Challenges />
       <AiDemo />
       <Process />
       <Plans />
       <Faq />
+      <Marquee ghost items={closing} />
       <ContactSection />
     </>
   );
