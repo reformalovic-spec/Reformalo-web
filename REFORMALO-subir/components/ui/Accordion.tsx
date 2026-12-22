@@ -10,7 +10,7 @@ export function Accordion({ items }: { items: readonly Item[] }) {
   const base = useId();
 
   return (
-    <div className="divide-y divide-brand-softer overflow-hidden rounded-3xl border border-brand-softer bg-white shadow-soft">
+    <div className="divide-y divide-white/10 border-y border-white/10">
       {items.map((item, i) => {
         const isOpen = open === i;
         const id = `${base}-${i}`;
@@ -23,13 +23,15 @@ export function Accordion({ items }: { items: readonly Item[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`${id}-panel`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left font-display text-lg font-bold tracking-tight transition-colors duration-150 hover:bg-brand-mist sm:px-7 sm:py-6 sm:text-xl"
+                className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-xl font-medium tracking-tight transition-colors duration-150 hover:text-brand-light sm:py-7 sm:text-[1.7rem] sm:leading-tight"
               >
                 <span>{item.q}</span>
                 <span
                   aria-hidden
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-mist text-xl font-semibold leading-none text-brand-dark transition-transform duration-200 ease-out ${
-                    isOpen ? "rotate-45" : ""
+                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border text-xl leading-none transition-[transform,background-color,color] duration-200 ease-out ${
+                    isOpen
+                      ? "rotate-45 border-brand bg-brand text-night"
+                      : "border-white/25"
                   }`}
                 >
                   +
@@ -47,7 +49,7 @@ export function Accordion({ items }: { items: readonly Item[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-6 text-base leading-relaxed text-ink-muted sm:px-7 sm:text-lg">
+                <p className="max-w-3xl pb-8 text-base leading-relaxed text-ash sm:text-lg">
                   {item.a}
                 </p>
               </div>

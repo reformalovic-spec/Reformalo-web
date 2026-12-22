@@ -4,7 +4,7 @@ Web de Reformalo: soluciones digitales e IA para pymes y negocios locales de Oso
 
 - **Stack:** Next.js 14 (App Router) · TypeScript · Tailwind CSS 3 · Framer Motion
 - **Despliegue:** Netlify (plugin `@netlify/plugin-nextjs`), desde GitHub
-- **Fuentes:** Bricolage Grotesque (titulares) + Poppins (texto), con `next/font`
+- **Fuentes:** Bricolage Grotesque (titulares) + Inter (texto), con `next/font`
 
 ## Desarrollo
 
@@ -18,7 +18,7 @@ npm run build   # build de producción + lint + tipos
 
 ```
 app/                 rutas (home, servicios, contacto, legales, 404, OG, sitemap, robots)
-components/ui/       piezas reutilizables (Button, Logo, Reveal, TiltCard, Accordion…)
+components/ui/       piezas reutilizables (Button, Logo, Reveal, Marquee, Accordion…)
 components/sections/ secciones de la home
 components/layout/   Header y Footer
 content/             textos en español (home.ts, services.ts, site.ts, legal.json)

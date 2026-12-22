@@ -1,55 +1,51 @@
+import { Emphasis } from "@/components/ui/Emphasis";
 import { Reveal } from "@/components/ui/Reveal";
 
 type SectionHeadingProps = {
   eyebrow?: string;
+  /** Los fragmentos entre *asteriscos* van con un trazo a mano. */
   title: string;
   description?: string;
-  align?: "left" | "center";
-  dark?: boolean;
+  /** Sección de fondo claro. */
+  paper?: boolean;
   id?: string;
-  as?: "h1" | "h2";
 };
 
+/** Cabecera editorial: etiqueta, titular grande y texto a la derecha. */
 export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "left",
-  dark = false,
+  paper = false,
   id,
-  as: Tag = "h2",
 }: SectionHeadingProps) {
-  const center = align === "center";
   return (
-    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      {eyebrow && (
-        <Reveal>
-          <p
-            className={
-              dark
-                ? "eyebrow !border-white/15 !bg-white/10 !text-brand-soft"
-                : "eyebrow"
-            }
-          >
-            {eyebrow}
-          </p>
+    <div
+      className={
+        description
+          ? "grid items-end gap-6 lg:grid-cols-[1.7fr_1fr] lg:gap-16"
+          : "max-w-6xl"
+      }
+    >
+      <div>
+        {eyebrow && (
+          <Reveal>
+            <p className={`label ${paper ? "text-soot" : "text-ash"}`}>
+              {eyebrow}
+            </p>
+          </Reveal>
+        )}
+        <Reveal delay={0.05}>
+          <h2 id={id} className="h-section mt-5 text-balance">
+            <Emphasis text={title} />
+          </h2>
         </Reveal>
-      )}
-      <Reveal delay={0.05}>
-        <Tag
-          id={id}
-          className={`h-display mt-5 text-4xl sm:text-5xl lg:text-[3.5rem] ${
-            dark ? "text-white" : "text-ink"
-          }`}
-        >
-          {title}
-        </Tag>
-      </Reveal>
+      </div>
       {description && (
         <Reveal delay={0.1}>
           <p
-            className={`mt-5 text-lg leading-relaxed sm:text-xl ${
-              dark ? "text-brand-soft" : "text-ink-muted"
+            className={`max-w-xl text-lg leading-relaxed lg:pb-2 ${
+              paper ? "text-soot" : "text-ash"
             }`}
           >
             {description}

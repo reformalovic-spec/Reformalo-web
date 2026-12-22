@@ -34,12 +34,12 @@ function Toggle({
 }) {
   const id = useId();
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl bg-brand-mist p-4">
+    <div className="flex items-start justify-between gap-4 rounded-2xl bg-night p-4">
       <div>
-        <label htmlFor={id} className="font-semibold text-ink">
+        <label htmlFor={id} className="font-medium text-paper">
           {label}
         </label>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">{text}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ash">{text}</p>
       </div>
       <input
         id={id}
@@ -48,7 +48,7 @@ function Toggle({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="relative mt-1 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-brand-soft transition-colors duration-150 before:absolute before:left-0.5 before:top-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition-transform before:duration-150 checked:bg-brand-dark checked:before:translate-x-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+        className="relative mt-1 h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-white/25 transition-colors duration-150 before:absolute before:left-0.5 before:top-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow before:transition-transform before:duration-150 checked:bg-brand checked:before:translate-x-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light disabled:cursor-not-allowed disabled:opacity-60"
       />
     </div>
   );
@@ -95,16 +95,16 @@ export function CookieBanner() {
       role="dialog"
       aria-labelledby={titleId}
       tabIndex={-1}
-      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-h-[calc(100dvh-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-lift ring-1 ring-brand-softer focus:outline-none sm:left-6 sm:right-auto sm:mx-0 sm:p-7"
+      className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-h-[calc(100dvh-2rem)] max-w-md overflow-y-auto rounded-3xl bg-panel p-6 ring-1 ring-white/15 focus:outline-none sm:left-6 sm:right-auto sm:mx-0 sm:p-7"
     >
-      <h2 id={titleId} className="font-display text-xl font-bold tracking-tight">
+      <h2 id={titleId} className="font-display text-xl font-medium tracking-tight">
         {settings ? "Configura tus cookies" : "Tu privacidad, tu decisión"}
       </h2>
-      <p className="mt-2 text-base leading-relaxed text-ink-muted">
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-ash">
         Usamos cookies técnicas para que la web funcione y, solo si lo aceptas,
         cookies de Google para medir las visitas y mejorar nuestras campañas.
         Puedes cambiar de opinión cuando quieras. Más información en la{" "}
-        <Link href="/cookies" className="font-semibold text-brand-dark underline">
+        <Link href="/cookies" className="font-medium text-paper underline">
           política de cookies
         </Link>
         .
@@ -135,13 +135,14 @@ export function CookieBanner() {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <Button
-          variant="secondary"
+          variant="light"
           className="flex"
           onClick={() => decide({ analytics: false, ads: false })}
         >
           Rechazar todas
         </Button>
         <Button
+          variant="light"
           className="flex"
           onClick={() => decide({ analytics: true, ads: true })}
         >
@@ -153,7 +154,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => decide({ analytics, ads })}
-            className="font-semibold text-brand-dark underline-offset-4 hover:underline"
+            className="font-medium text-paper underline-offset-4 hover:underline"
           >
             Guardar mi selección
           </button>
@@ -161,7 +162,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => setSettings(true)}
-            className="font-semibold text-brand-dark underline-offset-4 hover:underline"
+            className="font-medium text-paper underline-offset-4 hover:underline"
           >
             Configurar
           </button>

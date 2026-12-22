@@ -19,6 +19,7 @@ export const nav = [
   { label: "Cómo trabajamos", href: "/#proceso" },
   { label: "Planes", href: "/#planes" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Contacto", href: "/contacto" },
 ] as const;
 
 export const serviceLinks = [

@@ -9,7 +9,7 @@ import { contact } from "@/content/home";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "mt-1.5 w-full rounded-2xl border border-brand-soft bg-white px-4 py-3 text-base text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 ease-out hover:border-brand focus:border-brand-dark focus:outline-none focus:ring-4 focus:ring-brand/20";
+  "mt-1.5 w-full rounded-2xl border border-white/15 bg-night px-4 py-3 text-base text-paper placeholder:text-ash/80 transition-[border-color,box-shadow] duration-150 ease-out hover:border-white/40 focus:border-brand-light focus:outline-none focus:ring-4 focus:ring-brand/30";
 
 /**
  * Formulario compatible con Netlify Forms. En Next, Netlify detecta el
@@ -45,16 +45,13 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="grid min-h-[22rem] place-items-center rounded-[2rem] bg-white p-8 text-center shadow-lift"
+        className="grid min-h-[22rem] place-items-center rounded-[2rem] border border-white/10 bg-panel p-8 text-center"
       >
         <div>
-          <p aria-hidden className="text-5xl">
-            🎉
-          </p>
-          <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight">
+          <h3 className="font-display text-3xl font-medium tracking-tight">
             {contact.success.title}
           </h3>
-          <p className="mt-2 text-lg text-ink-muted">{contact.success.text}</p>
+          <p className="mt-2 text-lg text-ash">{contact.success.text}</p>
           <div className="mt-6">
             <Button variant="secondary" onClick={() => setStatus("idle")}>
               Enviar otro mensaje
@@ -70,9 +67,9 @@ export function ContactForm() {
       name="contacto"
       method="POST"
       onSubmit={onSubmit}
-      className="rounded-[2rem] bg-white p-6 text-ink shadow-lift sm:p-9"
+      className="rounded-[2rem] border border-white/10 bg-panel p-6 sm:p-9"
     >
-      <h3 className="font-display text-2xl font-extrabold tracking-tight">
+      <h3 className="font-display text-2xl font-medium tracking-tight">
         {contact.formTitle}
       </h3>
 
@@ -84,7 +81,7 @@ export function ContactForm() {
       </p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-semibold">
+        <label className="block text-sm font-medium">
           Nombre <span aria-hidden>*</span>
           <input
             name="nombre"
@@ -95,7 +92,7 @@ export function ContactForm() {
             className={field}
           />
         </label>
-        <label className="block text-sm font-semibold">
+        <label className="block text-sm font-medium">
           Email <span aria-hidden>*</span>
           <input
             name="email"
@@ -108,7 +105,7 @@ export function ContactForm() {
         </label>
       </div>
 
-      <label className="mt-5 block text-sm font-semibold">
+      <label className="mt-5 block text-sm font-medium">
         Asunto <span aria-hidden>*</span>
         <input
           name="asunto"
@@ -119,7 +116,7 @@ export function ContactForm() {
         />
       </label>
 
-      <label className="mt-5 block text-sm font-semibold">
+      <label className="mt-5 block text-sm font-medium">
         Mensaje <span aria-hidden>*</span>
         <textarea
           name="mensaje"
@@ -130,18 +127,18 @@ export function ContactForm() {
         />
       </label>
 
-      <label className="mt-5 flex items-start gap-3 text-sm text-ink-muted">
+      <label className="mt-5 flex items-start gap-3 text-sm text-ash">
         <input
           name="privacidad"
           type="checkbox"
           required
-          className="mt-0.5 h-5 w-5 shrink-0 rounded border-brand-soft accent-brand-dark"
+          className="mt-0.5 h-5 w-5 shrink-0 rounded accent-brand"
         />
         <span>
           He leído y acepto la{" "}
           <Link
             href="/privacidad"
-            className="font-semibold text-brand-dark underline underline-offset-2"
+            className="font-medium text-paper underline underline-offset-2"
           >
             política de privacidad
           </Link>
@@ -153,7 +150,7 @@ export function ContactForm() {
         <Button type="submit" size="lg" disabled={status === "sending"} arrow>
           {status === "sending" ? "Enviando…" : "Enviar mensaje"}
         </Button>
-        <p role="status" className="text-sm font-medium text-red-700">
+        <p role="status" className="text-sm font-medium text-red-400">
           {status === "error" ? contact.error : ""}
         </p>
       </div>

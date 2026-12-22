@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { Problem } from "@/components/sections/Problem";
+import { Manifesto } from "@/components/sections/Manifesto";
+import { Challenges } from "@/components/sections/Challenges";
 import { Services } from "@/components/sections/Services";
 import { AiDemo } from "@/components/sections/AiDemo";
 import { Process } from "@/components/sections/Process";
@@ -19,7 +20,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Problem />
+      <Manifesto />
+      <Challenges />
       <Services />
       <AiDemo />
       <Process />

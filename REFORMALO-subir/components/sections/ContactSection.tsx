@@ -1,90 +1,74 @@
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { contact } from "@/content/home";
 import { site } from "@/content/site";
 
-export function ContactSection({ standalone = false }: { standalone?: boolean }) {
+const value = "mt-2 inline-block break-words font-display text-xl font-medium";
+
+export function ContactSection({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
+  const Title = standalone ? "h1" : "h2";
   return (
     <section
       id="contacto"
       aria-labelledby="titulo-contacto"
-      className={`on-dark relative overflow-hidden bg-ink section-y text-white ${
-        standalone ? "pt-32 sm:pt-40" : ""
-      }`}
+      className={standalone ? "pb-6 pt-28 sm:pt-32" : "pb-6"}
     >
-      <div className="grid-faint absolute inset-0" aria-hidden />
-      <div
-        aria-hidden
-        className="absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(81,112,255,.3), rgba(81,112,255,0) 65%)",
-        }}
-      />
-
-      <div className="container-x relative grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
-          <SectionHeading
-            dark
-            as={standalone ? "h1" : "h2"}
-            id="titulo-contacto"
-            eyebrow={contact.eyebrow}
-            title={contact.title}
-            description={contact.description}
-          />
-          <Reveal delay={0.1}>
-            <ul className="mt-9 space-y-5">
+      <div className="mx-auto max-w-[96rem] px-3 sm:px-6">
+        <div className="on-blue grid gap-12 rounded-[2.5rem] bg-brand px-5 py-14 text-night sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-14">
+          <Reveal>
+            <p className="label">{contact.eyebrow}</p>
+            <Title
+              id="titulo-contacto"
+              className="h-display mt-5 text-[clamp(3.4rem,8vw,7.5rem)]"
+            >
+              {contact.title}
+            </Title>
+            <p className="mb-12 mt-6 max-w-lg text-xl leading-snug">
+              {contact.description}
+            </p>
+            <ul className="grid gap-8 sm:grid-cols-2">
               <li>
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-light">
-                  Escríbenos a
-                </p>
+                <p className="label">Escríbenos a</p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="mt-1 inline-block break-all font-display text-xl font-bold hover:text-brand-soft sm:text-2xl"
+                  className={`${value} underline decoration-night/40 underline-offset-4 hover:decoration-night`}
                 >
                   {site.email}
                 </a>
               </li>
               <li>
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-light">
-                  Síguenos
-                </p>
+                <p className="label">Síguenos</p>
                 <a
                   href={site.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-block font-display text-xl font-bold hover:text-brand-soft sm:text-2xl"
+                  className={`${value} underline decoration-night/40 underline-offset-4 hover:decoration-night`}
                 >
                   Instagram {site.instagramHandle}
-                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                  <span className="sr-only">
+                    {" "}
+                    (se abre en una pestaña nueva)
+                  </span>
                 </a>
               </li>
               <li>
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-light">
-                  Horario de respuesta
-                </p>
-                <p className="mt-1 text-lg text-brand-soft">
-                  {site.responseTime}
-                </p>
+                <p className="label">Horario de respuesta</p>
+                <p className={value}>{site.responseTime}</p>
+              </li>
+              <li>
+                <p className="label">Dónde estamos</p>
+                <p className={value}>{site.city} · Osona · Catalunya</p>
               </li>
             </ul>
-            <div className="mt-9">
-              <Button
-                href={`mailto:${site.email}`}
-                variant="light"
-                arrow
-              >
-                Prefiero escribir un correo
-              </Button>
-            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="text-paper">
+            <ContactForm />
           </Reveal>
         </div>
-
-        <Reveal delay={0.15}>
-          <ContactForm />
-        </Reveal>
       </div>
     </section>
   );

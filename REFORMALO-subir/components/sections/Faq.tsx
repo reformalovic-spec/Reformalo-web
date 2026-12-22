@@ -19,16 +19,16 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="titulo-faq"
-      className="section-y bg-brand-mist"
+      className="section-y border-t border-white/10"
     >
       <JsonLd data={schema} />
-      <div className="container-x grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <div className="container-x">
         <SectionHeading
           id="titulo-faq"
           eyebrow={faq.eyebrow}
           title={faq.title}
         />
-        <Reveal>
+        <Reveal className="mt-14 lg:mt-16">
           <Accordion items={faq.items} />
         </Reveal>
       </div>
