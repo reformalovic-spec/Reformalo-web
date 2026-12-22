@@ -24,7 +24,6 @@ export function Faq() {
       <JsonLd data={schema} />
       <div className="container-x">
         <SectionHeading
-          index="07"
           id="titulo-faq"
           eyebrow={faq.eyebrow}
           title={faq.title}

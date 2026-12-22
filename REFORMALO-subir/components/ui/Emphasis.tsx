@@ -1,7 +1,7 @@
-/** Convierte los fragmentos entre *asteriscos* en cursiva. */
+/** Convierte los fragmentos entre *asteriscos* con un trazo a mano. */
 export function Emphasis({
   text,
-  className = "font-normal italic",
+  className = "mark",
 }: {
   text: string;
   className?: string;

@@ -21,7 +21,7 @@ export default async function OpengraphImage() {
           justifyContent: "space-between",
           padding: 80,
           background:
-            "#0B0B0C",
+            "#0B0E1F",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 680 }}>
@@ -44,7 +44,7 @@ export default async function OpengraphImage() {
               fontWeight: 800,
               lineHeight: 1.03,
               letterSpacing: -3,
-              color: "#EDEBE6",
+              color: "#EEF1FF",
             }}
           >
             <span>Soluciones digitales a tu&nbsp;</span>
@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
               display: "flex",
               marginTop: 32,
               fontSize: 30,
-              color: "#A3A199",
+              color: "#A6ACC8",
             }}
           >
             Agencia de soluciones digitales · Vic, Osona y Catalunya

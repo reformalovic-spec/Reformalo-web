@@ -21,17 +21,16 @@ const config: Config = {
           softer: "#DCE3FF",
           mist: "#EEF1FF",
         },
-        // Fondo casi negro, texto hueso y grises cálidos.
-        night: "#0B0B0C",
-        panel: "#161618",
-        paper: "#EDEBE6",
-        ash: "#A3A199",
-        soot: "#44423D",
+        // Azul noche, claro y grises de la familia del azul de marca.
+        night: "#0B0E1F",
+        panel: "#141935",
+        paper: "#EEF1FF",
+        ash: "#A6ACC8",
+        soot: "#454B66",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       transitionTimingFunction: {
         out: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -49,8 +48,6 @@ const config: Config = {
       },
       animation: {
         marquee: "marquee 38s linear infinite",
-        orbit: "spin 18s linear infinite",
-        "orbit-slow": "spin 28s linear infinite reverse",
         blink: "blink 1.2s ease-in-out infinite",
       },
     },

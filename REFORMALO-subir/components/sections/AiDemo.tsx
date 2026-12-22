@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -51,7 +56,10 @@ export function AiDemo() {
             await sleep(15);
             setShown((s) => {
               const next = [...s];
-              next[next.length - 1] = { from: "bot", text: msg.text.slice(0, i) };
+              next[next.length - 1] = {
+                from: "bot",
+                text: msg.text.slice(0, i),
+              };
               return next;
             });
           }
@@ -72,7 +80,6 @@ export function AiDemo() {
     >
       <div className="container-x">
         <SectionHeading
-          index="04"
           id="titulo-ia"
           eyebrow={aiDemo.eyebrow}
           title={aiDemo.title}
@@ -102,7 +109,7 @@ export function AiDemo() {
                       active ? "text-brand-light" : "text-ash hover:text-paper"
                     }`}
                   >
-                    <span aria-hidden className="font-mono text-sm tracking-normal">
+                    <span aria-hidden className="text-sm tracking-normal">
                       0{i + 1}
                     </span>
                     {s.label}
@@ -110,7 +117,7 @@ export function AiDemo() {
                 );
               })}
             </div>
-            <ul className="slash-list mt-9 space-y-3.5">
+            <ul className="ring-list mt-9 space-y-3.5">
               {aiDemo.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -128,8 +135,11 @@ export function AiDemo() {
                 <p className="font-display text-lg font-medium">
                   {aiDemo.businessName}
                 </p>
-                <p className="flex items-center gap-1.5 font-mono text-xs text-ash">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+                <p className="flex items-center gap-1.5 text-xs text-ash">
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 rounded-full bg-brand"
+                  />
                   {aiDemo.status}
                 </p>
               </div>

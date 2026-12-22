@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-5 py-32 text-center">
-      <div className="dots absolute inset-0 -z-10" aria-hidden />
+      <div className="glow absolute inset-0 -z-10" aria-hidden />
       <div className="max-w-xl">
         <p
           aria-hidden

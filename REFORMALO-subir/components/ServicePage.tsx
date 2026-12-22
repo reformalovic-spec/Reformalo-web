@@ -51,7 +51,7 @@ export function ServicePage({ slug }: { slug: string }) {
       <JsonLd data={schema} />
 
       <section className="relative isolate overflow-hidden pb-20 pt-36 sm:pb-28 sm:pt-48">
-        <div className="dots absolute inset-0 -z-10" aria-hidden />
+        <div className="glow absolute inset-0 -z-10" aria-hidden />
         <div className="container-x">
           <Link
             href="/#servicios"
@@ -99,7 +99,6 @@ export function ServicePage({ slug }: { slug: string }) {
             <div className="container-x">
               <SectionHeading
                 paper={paper}
-                index={`0${i + 1}`}
                 id={`bloque-${i}`}
                 eyebrow={block.eyebrow}
                 title={block.title}
@@ -124,7 +123,7 @@ export function ServicePage({ slug }: { slug: string }) {
                         >
                           <span
                             aria-hidden
-                            className={`font-mono text-sm tracking-normal ${muted}`}
+                            className={`text-sm tracking-normal ${muted}`}
                           >
                             0{j + 1}
                           </span>
@@ -149,7 +148,7 @@ export function ServicePage({ slug }: { slug: string }) {
                           paper ? "" : "bg-panel"
                         }`}
                       >
-                        <span aria-hidden className={`font-mono text-sm ${muted}`}>
+                        <span aria-hidden className={`text-sm ${muted}`}>
                           0{j + 1}
                         </span>
                         <h3 className="mt-12 font-display text-[1.75rem] font-medium leading-tight tracking-[-0.025em]">

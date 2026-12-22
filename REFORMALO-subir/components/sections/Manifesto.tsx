@@ -1,7 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { problem } from "@/content/home";
 
@@ -37,19 +42,15 @@ export function Manifesto() {
   });
   const words = [
     ...problem.description.split(" ").map((word) => ({ word, accent: false })),
-    ...problem.solution.title.split(" ").map((word) => ({ word, accent: true })),
+    ...problem.solution.title
+      .split(" ")
+      .map((word) => ({ word, accent: true })),
   ];
 
   return (
-    <section
-      aria-label={problem.eyebrow}
-      className="section-y border-t border-white/10"
-    >
+    <section aria-label={problem.eyebrow} className="section-y">
       <div className="container-x">
-        <p className="label text-ash">
-          <span aria-hidden>(02) </span>
-          {problem.eyebrow}
-        </p>
+        <p className="label text-ash">{problem.eyebrow}</p>
         <p
           ref={ref}
           className="mt-8 max-w-6xl font-display text-[clamp(2rem,4.8vw,4.3rem)] leading-[1.1] tracking-[-0.03em]"

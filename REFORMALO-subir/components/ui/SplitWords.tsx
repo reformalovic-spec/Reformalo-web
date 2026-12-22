@@ -1,7 +1,7 @@
 import type { CSSProperties, ElementType } from "react";
 
 type SplitWordsProps = {
-  /** Texto del titular. Lo que va entre *asteriscos* se muestra en cursiva. */
+  /** Texto del titular. Lo que va entre *asteriscos* lleva un trazo a mano. */
   text: string;
   as?: ElementType;
   className?: string;
@@ -37,7 +37,7 @@ export function SplitWords({
             {i > 0 && !glue ? " " : ""}
             <span className="-mx-[0.08em] -mb-[0.2em] inline-block overflow-hidden px-[0.08em] pb-[0.2em] align-bottom">
               <span
-                className={`word-in ${accent ? "font-normal italic" : ""} ${
+                className={`word-in ${accent ? "mark" : ""} ${
                   glue ? "text-brand" : ""
                 }`}
                 style={{ "--i": i, "--base": `${delay}ms` } as CSSProperties}

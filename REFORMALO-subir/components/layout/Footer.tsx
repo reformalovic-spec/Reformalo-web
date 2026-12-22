@@ -8,7 +8,7 @@ const link = "transition-colors duration-150 hover:text-paper";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 text-ash">
+    <footer className="text-ash">
       <div className="container-x py-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <Link
@@ -70,7 +70,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {site.name}. Todos los derechos reservados.</p>
           <p className="inline-flex flex-wrap items-center gap-1">
             Hecho en Osona, con mucho cariño y bastante café

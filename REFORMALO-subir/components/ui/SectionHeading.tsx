@@ -2,10 +2,8 @@ import { Emphasis } from "@/components/ui/Emphasis";
 import { Reveal } from "@/components/ui/Reveal";
 
 type SectionHeadingProps = {
-  /** Número de sección, p. ej. "01". */
-  index?: string;
   eyebrow?: string;
-  /** Los fragmentos entre *asteriscos* van en cursiva. */
+  /** Los fragmentos entre *asteriscos* van con un trazo a mano. */
   title: string;
   description?: string;
   /** Sección de fondo claro. */
@@ -13,9 +11,8 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-/** Cabecera editorial: etiqueta numerada, titular grande y texto a la derecha. */
+/** Cabecera editorial: etiqueta, titular grande y texto a la derecha. */
 export function SectionHeading({
-  index,
   eyebrow,
   title,
   description,
@@ -34,7 +31,6 @@ export function SectionHeading({
         {eyebrow && (
           <Reveal>
             <p className={`label ${paper ? "text-soot" : "text-ash"}`}>
-              {index && <span aria-hidden>({index}) </span>}
               {eyebrow}
             </p>
           </Reveal>

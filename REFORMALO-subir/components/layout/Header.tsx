@@ -18,7 +18,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 12));
 
@@ -38,32 +38,27 @@ export function Header() {
   const solid = scrolled || open;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ease-out ${
-        solid
-          ? "border-white/10 bg-night/90 backdrop-blur-md"
-          : "border-transparent bg-transparent"
-      }`}
-    >
-      {/* Progreso de lectura. */}
-      <motion.span
-        aria-hidden
-        style={{ scaleX: scrollYProgress }}
-        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-brand"
-      />
-      <div className="container-x flex h-[4.5rem] items-center justify-between sm:h-24">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`mx-auto flex h-16 max-w-[90rem] items-center justify-between rounded-full border pl-3 pr-2 backdrop-blur-md transition-colors duration-200 sm:h-[4.5rem] sm:pl-5 sm:pr-3 ${
+          solid ? "border-white/15 bg-night/90" : "border-white/10 bg-panel/70"
+        }`}
+      >
         <Link
           href="/"
           aria-label={`${site.name}, ir al inicio`}
           className="flex items-center gap-2.5"
         >
-          <Logo className="h-12 w-12 sm:h-14 sm:w-14" priority sizes="56px" />
+          <Logo className="h-12 w-12 " priority sizes="56px" />
           <span className="font-display text-xl font-medium tracking-tight">
             {site.name}
           </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+        <nav
+          aria-label="Principal"
+          className="hidden items-center gap-8 lg:flex"
+        >
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -117,7 +112,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease }}
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-night px-5 pb-6 pt-6 sm:h-[calc(100dvh-6rem)] sm:px-8 lg:hidden"
+            className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[2rem] border border-white/15 bg-panel p-6 lg:hidden"
           >
             <nav aria-label="Menú móvil" className="flex flex-col">
               {nav.map((item) => (
@@ -125,12 +120,17 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-white/10 py-4 font-display text-4xl font-medium tracking-tight hover:text-brand-light"
+                  className="border-b border-white/10 py-4 font-display text-3xl font-medium tracking-tight hover:text-brand-light"
                 >
                   {item.label}
                 </Link>
               ))}
-              <Button href="/contacto" className="mt-8 flex w-full" size="lg" arrow>
+              <Button
+                href="/contacto"
+                className="mt-8 flex w-full"
+                size="lg"
+                arrow
+              >
                 Hablemos
               </Button>
             </nav>

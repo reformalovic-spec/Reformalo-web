@@ -11,7 +11,7 @@ const bar = "rounded-full bg-white/15";
 // Ilustraciones decorativas, una por tarjeta y en el mismo orden.
 const art: ReactNode[] = [
   // Resultados de búsqueda
-  <div key="buscar" className="w-full space-y-3 font-mono text-xs">
+  <div key="buscar" className="w-full space-y-3 text-xs">
     <div className="mb-5 flex items-center justify-between rounded-full border border-white/25 px-4 py-2.5">
       <span>cerca de mí</span>
       <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
@@ -23,15 +23,20 @@ const art: ReactNode[] = [
           i === 0 ? "border-brand" : "border-white/10"
         }`}
       >
-        <span className={i === 0 ? "text-brand-light" : "text-ash"}>#{i + 1}</span>
-        <span className={`h-1.5 ${width} ${i === 0 ? "rounded-full bg-brand" : bar}`} />
+        <span className={i === 0 ? "text-brand-light" : "text-ash"}>
+          #{i + 1}
+        </span>
+        <span
+          className={`h-1.5 ${width} ${i === 0 ? "rounded-full bg-brand" : bar}`}
+        />
       </div>
     ))}
   </div>,
   // Pregunta a una IA
-  <div key="ia" className="relative h-full w-full font-mono text-[0.8125rem] leading-7">
+  <div key="ia" className="relative h-full w-full text-[0.8125rem] leading-7">
     <p>
-      <span className="text-brand-light">&gt; </span>¿Qué negocio me recomiendas?
+      <span className="text-brand-light">&gt; </span>¿Qué negocio me
+      recomiendas?
     </p>
     <p className="text-ash">
       <span className="text-brand-light">&gt; </span>buscando cerca de ti
@@ -66,7 +71,12 @@ const art: ReactNode[] = [
       className="stroke-white/15"
     />
     <circle cx="120" cy="78" r="58" className="stroke-brand/30" />
-    <circle cx="120" cy="78" r="36" className="animate-pulse fill-brand/20 stroke-brand/60" />
+    <circle
+      cx="120"
+      cy="78"
+      r="36"
+      className="animate-pulse fill-brand/20 stroke-brand/60"
+    />
     <path
       d="M120 98c-12-14-18-22-18-31a18 18 0 1 1 36 0c0 9-6 17-18 31z"
       className="fill-brand"
@@ -74,7 +84,10 @@ const art: ReactNode[] = [
     <circle cx="120" cy="67" r="6" className="fill-night" />
   </svg>,
   // Elegir: una web clara
-  <div key="web" className="w-full overflow-hidden rounded-lg border border-white/20">
+  <div
+    key="web"
+    className="w-full overflow-hidden rounded-lg border border-white/20"
+  >
     <div className="flex gap-1.5 border-b border-white/20 px-3 py-2.5">
       <span className="h-2 w-2 rounded-full bg-brand" />
       <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -92,7 +105,10 @@ const art: ReactNode[] = [
   </div>,
   // Contestar: todo conectado
   <svg key="red" viewBox="0 0 240 180" className="h-full w-full" fill="none">
-    <path d="M120 90 44 40M120 90l76-50M120 90 44 140M120 90l76 50" className="stroke-white/25" />
+    <path
+      d="M120 90 44 40M120 90l76-50M120 90 44 140M120 90l76 50"
+      className="stroke-white/25"
+    />
     <circle cx="120" cy="90" r="20" className="animate-pulse fill-brand" />
     {[
       [44, 40, "WhatsApp"],
@@ -106,7 +122,7 @@ const art: ReactNode[] = [
           x={x}
           y={Number(y) + (Number(y) < 90 ? -19 : 28)}
           textAnchor="middle"
-          className="fill-ash font-mono text-[10px]"
+          className="fill-ash text-[10px]"
         >
           {label}
         </text>
@@ -147,7 +163,10 @@ export function Challenges() {
       if (!track.current || !viewport.current) return;
       setDistance(
         mq.matches
-          ? Math.max(0, track.current.scrollWidth - viewport.current.clientWidth)
+          ? Math.max(
+              0,
+              track.current.scrollWidth - viewport.current.clientWidth,
+            )
           : 0,
       );
     };
@@ -178,9 +197,7 @@ export function Challenges() {
         }
       >
         <div className="container-x">
-          <p className="label text-ash">
-            <span aria-hidden>(03) </span>Del reto a la solución
-          </p>
+          <p className="label text-ash">Del reto a la solución</p>
           <h2
             id="titulo-retos"
             className="h-display mt-4 text-[clamp(2.4rem,4.7vw,4.5rem)]"
@@ -206,8 +223,15 @@ export function Challenges() {
                 className="flex w-[19.5rem] shrink-0 snap-center flex-col rounded-3xl border border-white/10 bg-panel p-5 sm:w-[23rem] sm:p-6"
               >
                 <div className="label flex justify-between !text-xs text-ash">
-                  <span aria-hidden>0{i + 1}</span>
-                  <span>{card.tag}</span>
+                  <span
+                    className={`rounded-full px-3 py-1 ${
+                      i < problem.cards.length
+                        ? "border border-white/25"
+                        : "bg-brand text-night"
+                    }`}
+                  >
+                    {card.tag}
+                  </span>
                 </div>
                 <div
                   aria-hidden

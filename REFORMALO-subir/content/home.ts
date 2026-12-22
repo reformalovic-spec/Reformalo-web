@@ -1,6 +1,6 @@
 // Contenido de la home en español. Pensado para añadir catalán después:
 // bastará con duplicar este archivo como `home.ca.ts` y elegir por idioma.
-// En los titulares, lo que va entre *asteriscos* se muestra en cursiva.
+// En los titulares, lo que va entre *asteriscos* lleva un trazo a mano.
 
 export const hero = {
   eyebrow: "Agencia de soluciones digitales · Vic, Osona y Catalunya",
@@ -140,7 +140,7 @@ export type DemoMessage = { from: "client" | "bot"; text: string };
 
 export const aiDemo = {
   eyebrow: "Automatizaciones con IA",
-  title: "Mientras tú atiendes, *tu negocio también contesta*",
+  title: "Mientras tú atiendes, tu negocio *también contesta*",
   description:
     "Montamos asistentes que hacen las tareas repetitivas por ti: responder, pedir reseñas y recordar citas. Funcionan con herramientas como Make.com y se configuran a medida de tu negocio.",
   points: [
@@ -302,13 +302,6 @@ export const faq = {
     },
   ],
 } as const;
-
-export const closing = [
-  "Que te encuentren",
-  "Que te elijan",
-  "Que te contesten",
-  "Soluciones digitales a tu medida",
-] as const;
 
 export const contact = {
   eyebrow: "Contacto",

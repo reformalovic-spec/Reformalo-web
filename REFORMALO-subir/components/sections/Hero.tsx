@@ -4,50 +4,36 @@ import { Logo } from "@/components/ui/Logo";
 import { Marquee } from "@/components/ui/Marquee";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { hero } from "@/content/home";
-import { site } from "@/content/site";
 
-function Seal() {
-  return (
-    <div
-      aria-hidden
-      className="absolute -right-2 top-0 grid h-28 w-28 place-items-center rounded-full border border-white/15 bg-night sm:h-32 sm:w-32"
-    >
-      <svg viewBox="0 0 120 120" className="animate-orbit-slow h-full w-full">
-        <defs>
-          <path id="sello" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0" />
-        </defs>
-        <text className="fill-paper font-mono text-[9.5px] uppercase">
-          <textPath href="#sello" textLength="276">
-            Soluciones digitales · Vic · Osona ·
-          </textPath>
-        </text>
-      </svg>
-      <span className="absolute h-3 w-3 rounded-full bg-brand" />
-    </div>
-  );
-}
+// Etiquetas pegadas alrededor del logo, como en una libreta de ideas.
+const stickers = [
+  {
+    label: "Consultoría",
+    pos: "-left-3 top-[9%] -rotate-6 bg-brand text-night sm:-left-10",
+  },
+  {
+    label: "IA",
+    pos: "-right-2 top-[20%] rotate-6 bg-night text-paper sm:-right-6",
+  },
+  {
+    label: "SEO y GEO",
+    pos: "-left-2 bottom-[17%] rotate-3 bg-night text-paper sm:-left-8",
+  },
+  {
+    label: "Web",
+    pos: "-right-1 bottom-[8%] -rotate-3 bg-brand text-night sm:-right-5",
+  },
+];
 
 export function Hero() {
   return (
     <>
       <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden pt-28 sm:pt-32">
-        <div className="dots absolute inset-0 -z-10" aria-hidden />
-
-        <div
-          aria-hidden
-          className="container-x hidden justify-between font-mono text-xs text-ash sm:flex"
-        >
-          <span>{site.coordinates}</span>
-          <span>{site.responseTime}</span>
-        </div>
+        <div className="glow absolute inset-0 -z-10" aria-hidden />
 
         <div className="container-x grid flex-1 items-center gap-14 py-12 lg:grid-cols-[1.75fr_1fr] lg:gap-8">
           <div>
             <p className="label enter flex items-start gap-2.5 text-ash">
-              <span
-                aria-hidden
-                className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand"
-              />
               {hero.eyebrow}
             </p>
             <SplitWords
@@ -75,24 +61,24 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-square w-full max-w-[20rem] sm:max-w-[24rem]">
-            <div
-              aria-hidden
-              className="absolute inset-[4%] rounded-full border border-white/15"
-            />
-            <div aria-hidden className="animate-orbit absolute inset-[4%]">
-              <span className="absolute -left-1.5 top-1/2 h-3 w-3 rounded-full bg-brand" />
-              <span className="absolute right-[13%] top-[13%] h-1.5 w-1.5 rounded-full bg-paper" />
-            </div>
-            <div className="absolute inset-[8%]">
+          <div className="relative mx-auto aspect-square w-[78%] max-w-[17rem] sm:max-w-[23rem]">
+            <div className="absolute inset-0 rotate-3 rounded-[2.5rem] bg-paper p-[4%]">
               <Logo
                 draw
                 priority
                 className="h-full w-full"
-                sizes="(min-width: 1024px) 340px, 70vw"
+                sizes="(min-width: 640px) 340px, 70vw"
               />
             </div>
-            <Seal />
+            {stickers.map((s) => (
+              <span
+                key={s.label}
+                aria-hidden
+                className={`absolute rounded-full border border-white/20 px-5 py-2.5 font-display text-lg font-medium sm:text-xl ${s.pos}`}
+              >
+                {s.label}
+              </span>
+            ))}
           </div>
         </div>
       </section>

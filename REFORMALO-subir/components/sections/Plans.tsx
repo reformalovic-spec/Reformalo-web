@@ -8,7 +8,6 @@ export function Plans() {
     <section id="planes" aria-labelledby="titulo-planes" className="section-y">
       <div className="container-x">
         <SectionHeading
-          index="06"
           id="titulo-planes"
           eyebrow={plans.eyebrow}
           title={plans.title}
@@ -37,7 +36,7 @@ export function Plans() {
                   {card.title}
                 </h3>
                 <p className="mt-5 text-lg text-ash">{card.text}</p>
-                <ul className="slash-list mt-8 space-y-3.5 border-t border-white/10 pt-8">
+                <ul className="ring-list mt-8 space-y-3.5 border-t border-white/10 pt-8">
                   {card.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}

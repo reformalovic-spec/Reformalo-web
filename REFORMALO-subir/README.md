@@ -4,7 +4,7 @@ Web de Reformalo: soluciones digitales e IA para pymes y negocios locales de Oso
 
 - **Stack:** Next.js 14 (App Router) · TypeScript · Tailwind CSS 3 · Framer Motion
 - **Despliegue:** Netlify (plugin `@netlify/plugin-nextjs`), desde GitHub
-- **Fuentes:** Bricolage Grotesque (titulares) + Inter (texto) + JetBrains Mono (etiquetas), con `next/font`
+- **Fuentes:** Bricolage Grotesque (titulares) + Inter (texto), con `next/font`
 
 ## Desarrollo
 

@@ -30,7 +30,7 @@
 
   ::selection {
     background: #5170ff;
-    color: #0b0b0c;
+    color: #0b0e1f;
   }
 
   :focus-visible {
@@ -50,7 +50,7 @@
   }
 
   .label {
-    @apply font-mono text-[0.8125rem] font-medium uppercase tracking-[0.08em];
+    @apply font-sans text-base font-medium;
   }
 
   .h-display {
@@ -58,22 +58,19 @@
   }
 
   .h-section {
-    @apply h-display text-[clamp(2.6rem,6vw,5.5rem)];
+    @apply h-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[1.08];
   }
 
   .section-y {
     @apply py-24 sm:py-32 lg:py-36;
   }
 
-  .slash-list > li {
+  .ring-list > li {
     @apply relative pl-5;
   }
-  .slash-list > li::before {
-    content: "/";
-    @apply absolute left-0 text-brand-light;
-  }
-  .on-paper .slash-list > li::before {
-    @apply text-brand-dark;
+  .ring-list > li::before {
+    content: "";
+    @apply absolute left-0 top-[0.45em] h-2.5 w-2.5 rounded-full border-2 border-brand;
   }
 }
 
@@ -101,12 +98,22 @@
   }
 }
 
-/* Trama de puntos del hero y de las cabeceras interiores. */
-.dots {
-  background-image: radial-gradient(rgba(237, 235, 230, 0.2) 1px, transparent 1.4px);
-  background-size: 36px 36px;
-  -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 5%, transparent 70%);
-  mask-image: radial-gradient(ellipse at 70% 35%, #000 5%, transparent 70%);
+/* Resalte: trazo a mano como el círculo del logo. Solo para frases cortas. */
+.mark {
+  font-style: normal;
+  white-space: nowrap;
+  padding-bottom: 0.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C45 3 85 15 125 7S180 5 197 9' fill='none' stroke='%235170FF' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat 0 100% / 100% 0.17em;
+}
+
+/* Halo azul de las cabeceras. */
+.glow {
+  background: radial-gradient(60rem 34rem at 82% 10%, rgba(81, 112, 255, 0.3), transparent 70%);
+}
+
+.on-blue :focus-visible {
+  outline-color: #eef1ff;
 }
 
 .no-scrollbar {
@@ -178,9 +185,7 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .animate-marquee,
-  .animate-orbit,
-  .animate-orbit-slow {
+  .animate-marquee {
     animation: none !important;
   }
 }
