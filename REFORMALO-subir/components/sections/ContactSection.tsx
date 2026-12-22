@@ -30,7 +30,7 @@ export function ContactSection({
             <p className="mb-12 mt-6 max-w-lg text-xl leading-snug">
               {contact.description}
             </p>
-            <ul className="grid gap-8 sm:grid-cols-2">
+            <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-1 min-[1440px]:grid-cols-2">
               <li>
                 <p className="label">Escríbenos a</p>
                 <a
